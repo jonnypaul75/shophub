@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      const base = "/shophub";
+      const path = window.location.pathname.startsWith(base)
+        ? window.location.pathname.slice(base.length)
+        : "/";
+      const route = `${path}${window.location.search}${window.location.hash}`;
+      window.location.replace(`${base}/?redirect=${encodeURIComponent(route)}`);
+    </script>
+    <title>ShopHub</title>
+  </head>
+  <body></body>
+</html>
