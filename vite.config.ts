@@ -23,12 +23,12 @@ export default defineConfig(({ mode }) => {
           scope: base,
           icons: [
             {
-              src: `${base}icons/icon-192.png`,
+              src: `${base}icons/shophub-icon-192.png`,
               sizes: "192x192",
               type: "image/png"
             },
             {
-              src: `${base}icons/icon-512.png`,
+              src: `${base}icons/shophub-icon-512.png`,
               sizes: "512x512",
               type: "image/png"
             }
