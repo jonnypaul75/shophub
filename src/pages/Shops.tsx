@@ -110,242 +110,42 @@ export default function Shops() {
           text-transform: uppercase;
         }
 
-        /* =====================================
-           HERO SECTION
-        ===================================== */
+        /* VIDEO-ONLY HERO */
 
         .shops-page .shops-hero {
           width: 100%;
-          max-width: 1400px;
           margin: 0 auto;
-          padding: 65px 24px 75px;
-          display: grid;
-          grid-template-columns: 1.1fr 0.9fr;
-          align-items: center;
-          gap: 55px;
-        }
-
-        .shops-page .shops-hero-content {
-          max-width: 650px;
-          min-width: 0;
-        }
-
-        .shops-page .shops-hero h1 {
-          font-family: "Manrope", sans-serif;
-          font-size: clamp(42px, 5vw, 65px);
-          font-weight: 800;
-          line-height: 1.12;
-          letter-spacing: -2.5px;
-          color: var(--text);
-          margin: 22px 0;
-        }
-
-        .shops-page .shops-hero h1 span {
-          color: var(--primary);
-        }
-
-        .shops-page .shops-hero-content > p {
-          max-width: 540px;
-          color: var(--muted);
-          font-size: 16px;
-          line-height: 1.8;
-          margin: 0 0 28px;
-        }
-
-        /* SEARCH */
-
-        .shops-page .shops-search {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          width: 100%;
-          max-width: 540px;
-          padding: 7px 8px 7px 18px;
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          background: white;
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
-        }
-
-        .shops-page .shops-search > svg {
-          flex-shrink: 0;
-          color: var(--muted);
-        }
-
-        .shops-page .shops-search input {
-          flex: 1;
-          min-width: 0;
-          border: none;
-          outline: none;
-          background: transparent;
-          font-size: 14px;
-          color: var(--text);
-          box-shadow: none;
-        }
-
-        .shops-page .shops-search input:focus {
-          outline: none;
-          box-shadow: none;
-        }
-
-        .shops-page .shops-search button {
-          flex-shrink: 0;
-          border: none;
-          border-radius: 8px;
-          padding: 12px 20px;
-          background: var(--primary);
-          color: white;
-          font-weight: 700;
-          cursor: pointer;
-          transition: background 0.2s ease;
-        }
-
-        .shops-page .shops-search button:hover {
-          background: var(--primary-dark);
-        }
-
-        /* HERO STATISTICS */
-
-        .shops-page .shops-hero-stats {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 35px;
-          margin-top: 35px;
-        }
-
-        .shops-page .shops-hero-stats > div {
-          display: flex;
-          flex-direction: column;
-          gap: 5px;
-        }
-
-        .shops-page .shops-hero-stats strong {
-          color: var(--text);
-          font-size: 19px;
-          font-weight: 800;
-        }
-
-        .shops-page .shops-hero-stats span {
-          color: var(--muted);
-          font-size: 12px;
-        }
-
-        /* HERO VISUAL */
-
-        .shops-page .shops-hero-visual {
-          position: relative;
-          min-width: 0;
-          min-height: 430px;
+          padding: 28px 24px 48px;
           display: flex;
           justify-content: center;
-          align-items: center;
         }
 
-        .shops-page .shops-visual-main {
+        .shops-page .shops-hero-video {
           position: relative;
-          width: 100%;
-          max-width: 440px;
-          height: 390px;
-          border-radius: 30px;
+          display: block;
+          width: min(100%, 360px);
+          aspect-ratio: 9 / 16;
           overflow: hidden;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          background: linear-gradient(135deg, #e6f2ec, #f8f1df);
+          padding: 0;
+          border: 0;
+          border-radius: 22px;
+          background: #111;
+          box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
+          cursor: pointer;
         }
 
-        .shops-page .visual-circle {
+        .shops-page .shops-hero-video iframe {
           position: absolute;
-          border-radius: 50%;
-          border: 1px solid rgba(23, 107, 82, 0.15);
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          pointer-events: none;
         }
 
-        .shops-page .visual-circle-one {
-          width: 330px;
-          height: 330px;
-        }
-
-        .shops-page .visual-circle-two {
-          width: 250px;
-          height: 250px;
-        }
-
-        .shops-page .visual-bag {
-          position: relative;
-          z-index: 2;
-          width: 155px;
-          height: 175px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          margin-top: 35px;
-          background: var(--primary);
-          color: white;
-          font-size: 27px;
-          font-weight: 800;
-          letter-spacing: 2px;
-          border-radius: 12px 12px 25px 25px;
-          box-shadow: 0 20px 35px rgba(159, 31, 46, 0.25);
-        }
-
-        .shops-page .visual-bag::before {
-          content: "";
-          position: absolute;
-          width: 65px;
-          height: 48px;
-          top: -35px;
-          border: 7px solid var(--primary);
-          border-bottom: none;
-          border-radius: 40px 40px 0 0;
-        }
-
-        .shops-page .visual-caption {
-          position: absolute;
-          bottom: 25px;
-          left: 28px;
-          z-index: 3;
-          display: flex;
-          flex-direction: column;
-          gap: 7px;
-        }
-
-        .shops-page .visual-caption span {
-          color: var(--primary);
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 2px;
-        }
-
-        .shops-page .visual-caption strong {
-          color: var(--text);
-          font-family: "Manrope", sans-serif;
-          font-size: 21px;
-          line-height: 1.3;
-        }
-
-        .shops-page .floating-label {
-          position: absolute;
-          z-index: 4;
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          padding: 13px 17px;
-          border-radius: 12px;
-          background: white;
-          color: var(--primary);
-          font-size: 13px;
-          font-weight: 700;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .shops-page .floating-top {
-          top: 45px;
-          right: 0;
-        }
-
-        .shops-page .floating-bottom {
-          bottom: 55px;
-          left: 0;
+        .shops-page .shops-hero-video:focus-visible {
+          outline: 3px solid var(--primary);
+          outline-offset: 4px;
         }
 
         /* =====================================
@@ -483,6 +283,16 @@ export default function Shops() {
           height: 100%;
           object-fit: cover;
           transition: transform 0.6s cubic-bezier(.2,.65,.3,1);
+        }
+
+        .shops-page .shop-reel-embed {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          pointer-events: none;
+          background: #111;
         }
 
         .shops-page .shop-reel-card:hover .shop-reel-cover {
@@ -631,6 +441,57 @@ export default function Shops() {
           white-space: nowrap;
         }
 
+        .shops-page .shops-search {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 100%;
+          max-width: 540px;
+          margin-bottom: 20px;
+          padding: 7px 8px 7px 18px;
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          background: white;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .shops-page .shops-search > svg {
+          flex-shrink: 0;
+          color: var(--muted);
+        }
+
+        .shops-page .shops-search input {
+          flex: 1;
+          min-width: 0;
+          border: none;
+          outline: none;
+          background: transparent;
+          font-size: 14px;
+          color: var(--text);
+          box-shadow: none;
+        }
+
+        .shops-page .shops-search input:focus {
+          outline: none;
+          box-shadow: none;
+        }
+
+        .shops-page .shops-search button {
+          flex-shrink: 0;
+          border: none;
+          border-radius: 8px;
+          padding: 12px 20px;
+          background: var(--primary);
+          color: white;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background 0.2s ease;
+        }
+
+        .shops-page .shops-search button:hover {
+          background: var(--primary-dark);
+        }
+
         /* CATEGORY FILTERS */
 
         .shops-page .shops-filter-row {
@@ -734,19 +595,6 @@ export default function Shops() {
         ===================================== */
 
         @media (max-width: 900px) {
-          .shops-page .shops-hero {
-            grid-template-columns: 1fr;
-            gap: 35px;
-          }
-
-          .shops-page .shops-hero-visual {
-            min-height: 380px;
-          }
-
-          .shops-page .shops-visual-main {
-            max-width: 500px;
-          }
-
           .shops-page .shops-reels-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
@@ -759,51 +607,7 @@ export default function Shops() {
 
         @media (max-width: 600px) {
           .shops-page .shops-hero {
-            padding: 40px 18px 45px;
-            gap: 25px;
-          }
-
-          .shops-page .shops-hero h1 {
-            font-size: 39px;
-            letter-spacing: -1.5px;
-          }
-
-          .shops-page .shops-hero-content > p {
-            font-size: 14px;
-          }
-
-          .shops-page .shops-search {
-            padding-left: 12px;
-          }
-
-          .shops-page .shops-search button {
-            padding: 11px 13px;
-          }
-
-          .shops-page .shops-hero-stats {
-            gap: 20px;
-          }
-
-          .shops-page .shops-hero-stats strong {
-            font-size: 16px;
-          }
-
-          .shops-page .shops-hero-visual {
-            min-height: 330px;
-          }
-
-          .shops-page .shops-visual-main {
-            height: 310px;
-          }
-
-          .shops-page .floating-top {
-            right: 0;
-            top: 15px;
-          }
-
-          .shops-page .floating-bottom {
-            left: 0;
-            bottom: 25px;
+            padding: 20px 18px 36px;
           }
 
           /* REELS MOBILE CAROUSEL */
@@ -931,17 +735,9 @@ export default function Shops() {
         ===================================== */
 
         @media (max-width: 380px) {
-          .shops-page .shops-hero h1 {
-            font-size: 34px;
-          }
-
           .shops-page .shop-reel-card {
             flex-basis: 165px;
             width: 165px;
-          }
-
-          .shops-page .shops-hero-stats {
-            gap: 14px;
           }
         }
 
@@ -952,94 +748,33 @@ export default function Shops() {
         {/* HERO SECTION */}
 
         <div className="shops-hero">
-          <div className="shops-hero-content">
-
-            <span className="shops-eyebrow">
-              <Sparkles size={15} />
-              THE SHOPHUB COLLECTION
-            </span>
-
-            <h1>
-              Discover shops.
-              <br />
-              <span>Find your favourites.</span>
-            </h1>
-
-            <p>
-              Explore carefully selected independent businesses,
-              discover quality products and shop directly from
-              the brands you love.
-            </p>
-
-            <div className="shops-search">
-              <Search size={21} />
-
-              <input
-                type="text"
-                placeholder="Search shops, brands and stores..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-
-              <button
-                type="button"
-                onClick={() => setSearch(search.trim())}
-              >
-                Search
-              </button>
-            </div>
-
-            <div className="shops-hero-stats">
-              <div>
-                <strong>{shops.length}+</strong>
-                <span>Curated shops</span>
-              </div>
-
-              <div>
-                <strong>Quality</strong>
-                <span>Selected products</span>
-              </div>
-
-              <div>
-                <strong>Direct</strong>
-                <span>Shop-to-customer</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* HERO VISUAL */}
-
-          <div className="shops-hero-visual">
-            <div className="shops-visual-main">
-
-              <div className="visual-circle visual-circle-one" />
-              <div className="visual-circle visual-circle-two" />
-
-              <div className="visual-bag">
-                SHOP
-              </div>
-
-              <div className="visual-caption">
-                <span>GOOD FINDS</span>
-                <strong>
-                  Great brands.
-                  <br />
-                  One destination.
-                </strong>
-              </div>
-
-            </div>
-
-            <div className="floating-label floating-top">
-              <Sparkles size={16} />
-              Curated for you
-            </div>
-
-            <div className="floating-label floating-bottom">
-              <Store size={16} />
-              Independent stores
-            </div>
+          <div
+            role="button"
+            tabIndex={0}
+            className="shops-hero-video"
+            onClick={() =>
+              setSelectedReel({
+                url: reels[0].url,
+                title: reels[0].title,
+              })
+            }
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setSelectedReel({
+                  url: reels[0].url,
+                  title: reels[0].title,
+                });
+              }
+            }}
+            aria-label={`Watch ${reels[0].title} from ${reels[0].shopName}`}
+          >
+            <iframe
+              src={`${reels[0].url.replace(/\/$/, "")}/embed/captioned`}
+              title={`${reels[0].title} Instagram Reel`}
+              loading="eager"
+              allow="autoplay; encrypted-media"
+            />
           </div>
         </div>
 
@@ -1072,8 +807,9 @@ export default function Shops() {
 
           <div className="shops-reels-grid">
             {reels.map((reel) => (
-              <button
-                type="button"
+              <div
+                role="button"
+                tabIndex={0}
                 className="shop-reel-card"
                 key={reel.id}
                 onClick={() =>
@@ -1082,14 +818,24 @@ export default function Shops() {
                     title: reel.title,
                   })
                 }
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelectedReel({
+                      url: reel.url,
+                      title: reel.title,
+                    });
+                  }
+                }}
                 aria-label={`Watch ${reel.title} from ${reel.shopName}`}
               >
                 <div className="shop-reel-video">
-                  <img
-                    className="shop-reel-cover"
-                    src={reel.thumbnail}
-                    alt=""
+                  <iframe
+                    className="shop-reel-embed"
+                    src={`${reel.url.replace(/\/$/, "")}/embed/captioned`}
+                    title={`${reel.title} Instagram Reel`}
                     loading="lazy"
+                    allow="autoplay; encrypted-media"
                   />
                   <span className="shop-reel-platform"><Instagram size={13} /> Reel</span>
                   <span className="shop-reel-play" aria-hidden="true">
@@ -1104,7 +850,7 @@ export default function Shops() {
                   </div>
                   <span className="shop-reel-open" aria-hidden="true"><ArrowRight size={16} /></span>
                 </div>
-              </button>
+              </div>
             ))}
           </div>
 
@@ -1131,6 +877,24 @@ export default function Shops() {
               <Store size={17} />
               {filteredShops.length} shops
             </div>
+          </div>
+
+          <div className="shops-search">
+            <Search size={21} />
+
+            <input
+              type="text"
+              placeholder="Search shops, brands and stores..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <button
+              type="button"
+              onClick={() => setSearch(search.trim())}
+            >
+              Search
+            </button>
           </div>
 
           {/* CATEGORY FILTERS */}

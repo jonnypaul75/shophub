@@ -319,6 +319,16 @@ export default function ShopDetails() {
           transition: transform 0.35s ease;
         }
 
+        .shop-details-page .shop-reel-embed {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          pointer-events: none;
+          background: #111;
+        }
+
         .shop-details-page .shop-reel-card:hover
         .shop-reel-video img {
           transform: scale(1.05);
@@ -699,8 +709,9 @@ export default function ShopDetails() {
 
         <div className="shop-reels-grid">
           {instagramReels.map((reel) => (
-            <button
-              type="button"
+            <div
+              role="button"
+              tabIndex={0}
               className="shop-reel-card"
               key={reel.id}
               onClick={() =>
@@ -709,13 +720,24 @@ export default function ShopDetails() {
                   title: reel.title,
                 })
               }
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setSelectedVideo({
+                    url: reel.url,
+                    title: reel.title,
+                  });
+                }
+              }}
               aria-label={`Watch ${reel.title}`}
             >
               <div className="shop-reel-video">
-                <img
-                  src={reel.thumbnail}
-                  alt={reel.title}
+                <iframe
+                  className="shop-reel-embed"
+                  src={`${reel.url.replace(/\/$/, "")}/embed/captioned`}
+                  title={`${reel.title} Instagram Reel`}
                   loading="lazy"
+                  allow="autoplay; encrypted-media"
                 />
 
                 <div className="shop-reel-thumbnail-overlay">
@@ -729,7 +751,7 @@ export default function ShopDetails() {
                 <strong>{reel.title}</strong>
                 <span>{shop.name}</span>
               </div>
-            </button>
+            </div>
           ))}
         </div>
 
