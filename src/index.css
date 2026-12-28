@@ -249,6 +249,19 @@ img {
   animation: none;
 }
 
+.home-video-hero-actions {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(48px, 9vh, 88px);
+  left: clamp(24px, 7vw, 96px);
+  gap: 12px;
+}
+
+.home-video-hero-actions .hero-explore-button,
+.home-video-hero-actions .hero-browse-button {
+  min-width: 0;
+}
+
 .hero::before,
 .hero::after {
   content: "";
@@ -2090,6 +2103,20 @@ img {
     height: clamp(300px, 56vh, 560px);
     height: clamp(300px, 56svh, 560px);
     min-height: 300px;
+  }
+
+  .home-video-hero-actions {
+    right: 16px;
+    bottom: 48px;
+    left: 16px;
+    gap: 10px;
+  }
+
+  .home-video-hero-actions .hero-explore-button,
+  .home-video-hero-actions .hero-browse-button {
+    flex: 1;
+    padding-left: 12px;
+    font-size: 12px;
   }
 
   .hero-content {

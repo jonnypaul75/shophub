@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Store, Truck } from "lucide-react";
 import { useEffect, useState } from "react";
-import { shops } from "../data/sampleData";
+import { categories, products, shops } from "../data/sampleData";
+import ProductCard from "../components/ProductCard";
 import ShopCard from "../components/ShopCard";
 
 export default function Home() {
@@ -97,6 +98,16 @@ export default function Home() {
             />
           ))}
           <div className="hero-video-shade" />
+          <div className="hero-actions home-video-hero-actions">
+            <Link to="/shops" className="primary-button hero-explore-button">
+              <span>Explore shops</span>
+              <span className="hero-button-icon"><ArrowRight size={18} /></span>
+            </Link>
+            <Link to="/categories" className="hero-secondary-link hero-browse-button">
+              <span>Explore categories</span>
+              <span className="hero-button-icon"><ArrowRight size={18} /></span>
+            </Link>
+          </div>
           <button
             type="button"
             className="hero-carousel-button previous"
@@ -128,13 +139,46 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="benefits home-reveal">
+        <div><ShieldCheck /><strong>Curated quality</strong><span>Selected products and trusted shops</span></div>
+        <div><Store /><strong>Independent brands</strong><span>Discover unique local businesses</span></div>
+        <div><Truck /><strong>Shop-managed delivery</strong><span>Delivered in the shop's own packaging</span></div>
+      </section>
+
       <section className="section home-reveal">
         <div className="section-heading home-reveal">
-          <div><span className="eyebrow">Discover independent stores</span><h2>Explore shops</h2></div>
+          <div><span className="eyebrow">Browse by interest</span><h2>Explore categories</h2></div>
+          <Link to="/categories">View all <ArrowRight size={16} /></Link>
+        </div>
+        <div className="category-grid">
+          {categories.map((category) => (
+            <Link to={`/products?category=${encodeURIComponent(category.name)}`} key={category.id} className="category-card">
+              <img src={category.image} alt={category.name} />
+              <span>{category.name}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-muted home-reveal">
+        <div className="section-heading home-reveal">
+          <div><span className="eyebrow">Chosen for quality</span><h2>Featured shops</h2></div>
           <Link to="/shops">Explore all <ArrowRight size={16} /></Link>
         </div>
         <div className="shop-grid">
-          {shops.map((shop) => <ShopCard key={shop.id} shop={shop} />)}
+          {shops.filter((shop) => shop.featured).map((shop) => <ShopCard key={shop.id} shop={shop} />)}
+        </div>
+      </section>
+
+      <section className="section home-reveal">
+        <div className="section-heading home-reveal">
+          <div><span className="eyebrow">Popular right now</span><h2>Featured products</h2></div>
+          <Link to="/products">View all <ArrowRight size={16} /></Link>
+        </div>
+        <div className="product-grid">
+          {products.filter((product) => product.featured).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </section>
     </>
