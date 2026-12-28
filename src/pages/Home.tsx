@@ -81,6 +81,11 @@ export default function Home() {
 
   return (
     <>
+      <div className="home-hero-intro">
+        <span className="eyebrow">A better way to shop local</span>
+        <h1>Discover the best. <span>Shop with confidence.</span></h1>
+        <p>Explore handpicked products from quality-focused independent shops.</p>
+      </div>
       <section className="hero home-video-hero">
         <div className="hero-image hero-video-carousel">
           {heroVideos.map((video, index) => (

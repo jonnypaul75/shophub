@@ -219,6 +219,33 @@ img {
     linear-gradient(125deg, #fffaf2 0%, #f4f8ff 48%, #fff2f4 100%);
 }
 
+.home-hero-intro {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 20px;
+}
+
+.home-hero-intro h1 {
+  margin: 7px 0 5px;
+  color: var(--text);
+  font-family: Manrope, sans-serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+}
+
+.home-hero-intro h1 span {
+  color: var(--primary);
+}
+
+.home-hero-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .hero.home-video-hero {
   width: 100%;
   max-width: none;
@@ -2081,6 +2108,19 @@ img {
     padding: 0 12px;
   }
 
+  .home-hero-intro {
+    padding: 20px 18px 16px;
+  }
+
+  .home-hero-intro h1 {
+    font-size: clamp(25px, 7vw, 34px);
+    letter-spacing: -1px;
+  }
+
+  .home-hero-intro p {
+    font-size: 13px;
+  }
+
   .hero {
     display: flex;
     flex-direction: column;
@@ -2100,9 +2140,9 @@ img {
   }
 
   .home-video-hero .hero-image.hero-video-carousel {
-    height: clamp(300px, 56vh, 560px);
-    height: clamp(300px, 56svh, 560px);
-    min-height: 300px;
+    height: clamp(220px, 42vh, 320px);
+    height: clamp(220px, 42svh, 320px);
+    min-height: 220px;
   }
 
   .home-video-hero-actions {
