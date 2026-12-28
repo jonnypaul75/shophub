@@ -109,43 +109,6 @@
   margin: 0 !important;
 }
 
-.reel-details {
-  min-height: 68px;
-  padding: 16px 18px;
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  border-top: 1px solid rgba(255, 255, 255, .1);
-  background: linear-gradient(110deg, rgba(255, 255, 255, .06), transparent 70%);
-}
-
-.reel-details strong {
-  font-size: 15px;
-  letter-spacing: -.2px;
-}
-
-.reel-details a {
-  flex: 0 0 auto;
-  padding: 8px 11px;
-  border: 1px solid rgba(255, 178, 186, .3);
-  border-radius: 999px;
-  background: rgba(255, 178, 186, .08);
-  color: #ffc0c7;
-  text-decoration: none;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  transition: background-color .2s ease, border-color .2s ease;
-}
-
-.reel-details a:hover {
-  border-color: rgba(255, 178, 186, .65);
-  background: rgba(255, 178, 186, .16);
-}
-
 @media(max-width: 600px) {
   .reel-overlay {
     padding: 16px;
@@ -166,12 +129,6 @@
     width: 100%;
     max-height: none;
   }
-
-  .reel-details {
-    flex: 0 0 auto;
-    flex-wrap: wrap;
-    padding: 13px 15px;
-  }
 }
 
 @media(max-width: 380px) {
@@ -181,12 +138,6 @@
 
   .reel-popup {
     max-width: calc(100vw - 24px);
-  }
-
-  .reel-details {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
   }
 }
 

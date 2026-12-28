@@ -1,6 +1,6 @@
 
 import { useEffect } from "react";
-import { ExternalLink, X } from "lucide-react";
+import { X } from "lucide-react";
 // @ts-ignore CSS side-effect imports are handled by the app's bundler.
 import "./ReelPopup.css";
 
@@ -71,6 +71,9 @@ export default function ReelPopup({
     <div className="reel-overlay" onClick={onClose}>
       <div
         className="reel-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         onClick={(e) => e.stopPropagation()}
       >
         <button className="reel-close" onClick={onClose} aria-label="Close reel">
@@ -98,12 +101,6 @@ export default function ReelPopup({
           )}
         </div>
 
-        <div className="reel-details">
-          <strong>{title}</strong>
-          <a href={url} target="_blank" rel="noreferrer">
-            View original <ExternalLink size={14} />
-          </a>
-        </div>
       </div>
     </div>
   );

@@ -339,38 +339,6 @@ export default function ShopDetails() {
           background: linear-gradient(145deg, #251d20, #111);
         }
 
-        .shop-details-page .shop-reel-watch {
-          position: absolute;
-          z-index: 1;
-          top: 12px;
-          right: 12px;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 8px 11px;
-          border: 1px solid rgba(255, 255, 255, 0.3);
-          border-radius: 999px;
-          background: rgba(22, 20, 28, 0.72);
-          box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
-          color: #fff;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.6px;
-          pointer-events: none;
-          backdrop-filter: blur(10px);
-          transition: transform 0.25s ease, background-color 0.25s ease;
-        }
-
-        .shop-details-page .shop-reel-watch svg {
-          color: #ffd86f;
-        }
-
-        .shop-details-page .shop-reel-card:hover .shop-reel-watch,
-        .shop-details-page .shop-reel-card:focus-visible .shop-reel-watch {
-          transform: scale(1.06);
-          background: rgba(22, 20, 28, 0.9);
-        }
-
         .shop-details-page .shop-reel-embed {
           position: absolute;
           inset: 0;
@@ -792,10 +760,6 @@ export default function ShopDetails() {
                   allow="autoplay; encrypted-media"
                   scrolling="no"
                 />
-                <span className="shop-reel-watch" aria-hidden="true">
-                  <Play size={12} fill="currentColor" />
-                  <span>OPEN REEL</span>
-                </span>
               </div>
 
               <div className="shop-reel-info">
