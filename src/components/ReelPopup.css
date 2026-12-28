@@ -3,33 +3,48 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(10, 10, 20, .88);
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(197, 45, 58, .18), transparent 58%),
+    rgba(10, 10, 20, .86);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(14px) saturate(125%);
+  animation: reelOverlayIn .25s ease-out both;
+}
+
+@keyframes reelOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .reel-popup {
   position: relative;
   width: 100%;
   max-width: 430px;
-  background: #111;
-  border-radius: 18px;
+  border: 1px solid transparent;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 25px 80px rgba(0,0,0,.4);
-  animation: reelPopupIn .22s ease-out both;
+  background:
+    linear-gradient(#111117, #111117) padding-box,
+    linear-gradient(145deg, rgba(255, 216, 111, .9), rgba(240, 68, 94, .9) 48%, rgba(118, 83, 232, .9)) border-box;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .52), 0 0 42px rgba(232, 91, 98, .14);
+  animation: reelPopupIn .38s cubic-bezier(.2, .8, .2, 1) both;
 }
 
 @keyframes reelPopupIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(.985);
+    transform: translateY(18px) scale(.96) rotateX(3deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1) rotateX(0);
   }
 }
 
@@ -38,13 +53,28 @@
   right: 12px;
   top: 12px;
   z-index: 5;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, .24);
   border-radius: 50%;
-  background: rgba(0,0,0,.65);
+  background: rgba(12, 12, 18, .72);
   color: white;
   width: 40px;
   height: 40px;
   cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(12px);
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.reel-close:hover {
+  transform: rotate(90deg);
+  border-color: rgba(255, 255, 255, .55);
+  background: rgba(197, 45, 58, .88);
+}
+
+.reel-close:focus-visible {
+  outline: 2px solid #ffd86f;
+  outline-offset: 3px;
 }
 
 .reel-player {
@@ -80,21 +110,40 @@
 }
 
 .reel-details {
-  padding: 16px;
+  min-height: 68px;
+  padding: 16px 18px;
   color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  background: linear-gradient(110deg, rgba(255, 255, 255, .06), transparent 70%);
+}
+
+.reel-details strong {
+  font-size: 15px;
+  letter-spacing: -.2px;
 }
 
 .reel-details a {
-  color: #ffb2ba;
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 178, 186, .3);
+  border-radius: 999px;
+  background: rgba(255, 178, 186, .08);
+  color: #ffc0c7;
   text-decoration: none;
   font-size: 12px;
   display: flex;
   align-items: center;
   gap: 5px;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.reel-details a:hover {
+  border-color: rgba(255, 178, 186, .65);
+  background: rgba(255, 178, 186, .16);
 }
 
 @media(max-width: 600px) {
@@ -107,7 +156,7 @@
     max-width: calc(100vw - 32px);
     max-height: calc(100vh - 32px);
     max-height: calc(100dvh - 32px);
-    border-radius: 18px;
+    border-radius: 22px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -143,7 +192,7 @@
 
 @media(max-width: 600px) and (max-height: 700px) {
   .reel-popup {
-    width: min(240px, calc(100vw - 24px));
+    width: min(320px, calc(100vw - 24px));
   }
 
   .reel-player {

@@ -292,16 +292,37 @@ export default function ShopDetails() {
             linear-gradient(#fff, #fff) padding-box,
             linear-gradient(135deg, #f4c95d, #e85b62 55%, #8b5cf6) border-box;
           box-shadow: 0 8px 26px rgba(26, 38, 32, 0.08);
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          background-size: 100% 100%, 250% 250%;
+          background-position: center, 0% 50%;
+          animation: shopReelBorderFlow 8s ease-in-out infinite;
+          transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.35s ease;
           text-align: left;
         }
 
+        .shop-details-page .shop-reel-card:nth-child(2) {
+          animation-delay: -2s;
+        }
+
+        .shop-details-page .shop-reel-card:nth-child(3) {
+          animation-delay: -4s;
+        }
+
+        .shop-details-page .shop-reel-card:nth-child(4) {
+          animation-delay: -6s;
+        }
+
+        @keyframes shopReelBorderFlow {
+          0%, 100% {
+            background-position: center, 0% 50%;
+          }
+          50% {
+            background-position: center, 100% 50%;
+          }
+        }
+
         .shop-details-page .shop-reel-card:hover {
-          transform: translateY(-4px);
-          background:
-            linear-gradient(#fff, #fff) padding-box,
-            linear-gradient(135deg, #ffd86f, #f0445e 55%, #7653e8) border-box;
-          box-shadow: 0 16px 36px rgba(73, 35, 38, 0.15);
+          transform: translateY(-8px) scale(1.02);
+          box-shadow: 0 22px 42px rgba(73, 35, 38, 0.18), 0 0 24px rgba(232, 91, 98, 0.12);
         }
 
         .shop-details-page .shop-reel-card:focus-visible {
@@ -316,6 +337,38 @@ export default function ShopDetails() {
           overflow: hidden;
           overscroll-behavior: none;
           background: linear-gradient(145deg, #251d20, #111);
+        }
+
+        .shop-details-page .shop-reel-watch {
+          position: absolute;
+          z-index: 1;
+          top: 12px;
+          right: 12px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 8px 11px;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          border-radius: 999px;
+          background: rgba(22, 20, 28, 0.72);
+          box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+          color: #fff;
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 0.6px;
+          pointer-events: none;
+          backdrop-filter: blur(10px);
+          transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .shop-details-page .shop-reel-watch svg {
+          color: #ffd86f;
+        }
+
+        .shop-details-page .shop-reel-card:hover .shop-reel-watch,
+        .shop-details-page .shop-reel-card:focus-visible .shop-reel-watch {
+          transform: scale(1.06);
+          background: rgba(22, 20, 28, 0.9);
         }
 
         .shop-details-page .shop-reel-embed {
@@ -373,6 +426,7 @@ export default function ShopDetails() {
 
         @media (prefers-reduced-motion: reduce) {
           .shop-details-page .shop-reel-card {
+            animation: none;
             transition: none;
           }
         }
@@ -738,6 +792,10 @@ export default function ShopDetails() {
                   allow="autoplay; encrypted-media"
                   scrolling="no"
                 />
+                <span className="shop-reel-watch" aria-hidden="true">
+                  <Play size={12} fill="currentColor" />
+                  <span>OPEN REEL</span>
+                </span>
               </div>
 
               <div className="shop-reel-info">

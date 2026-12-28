@@ -73,7 +73,7 @@ export default function ReelPopup({
         className="reel-popup"
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="reel-close" onClick={onClose}>
+        <button className="reel-close" onClick={onClose} aria-label="Close reel">
           <X size={25} />
         </button>
 
