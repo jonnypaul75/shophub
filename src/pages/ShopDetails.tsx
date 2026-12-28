@@ -119,7 +119,7 @@ export default function ShopDetails() {
           margin: 0 auto;
           padding: 0 24px 60px;
           min-height: 100vh;
-          background: #fff;
+          background: transparent;
           color: var(--text);
           overflow-x: clip;
         }
