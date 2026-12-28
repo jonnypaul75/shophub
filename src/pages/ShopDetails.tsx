@@ -269,10 +269,12 @@ export default function ShopDetails() {
         .shop-details-page .shop-reels-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 20px;
+          gap: 22px;
           width: 100%;
           min-width: 0;
           margin-bottom: 45px;
+          overflow-y: hidden;
+          overscroll-behavior-y: none;
         }
 
         .shop-details-page .shop-reel-card {
@@ -282,20 +284,24 @@ export default function ShopDetails() {
           width: 100%;
           min-width: 0;
           padding: 0;
-          border: 0;
-          border-radius: 16px;
+          border: 2px solid transparent;
+          border-radius: 20px;
           overflow: hidden;
           cursor: pointer;
-          background: #fff;
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
-          transition: transform 0.3s ease,
-                      box-shadow 0.3s ease;
+          background:
+            linear-gradient(#fff, #fff) padding-box,
+            linear-gradient(135deg, #f4c95d, #e85b62 55%, #8b5cf6) border-box;
+          box-shadow: 0 8px 26px rgba(26, 38, 32, 0.08);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
           text-align: left;
         }
 
         .shop-details-page .shop-reel-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 14px 32px rgba(159, 31, 46, 0.18);
+          transform: translateY(-4px);
+          background:
+            linear-gradient(#fff, #fff) padding-box,
+            linear-gradient(135deg, #ffd86f, #f0445e 55%, #7653e8) border-box;
+          box-shadow: 0 16px 36px rgba(73, 35, 38, 0.15);
         }
 
         .shop-details-page .shop-reel-card:focus-visible {
@@ -308,15 +314,8 @@ export default function ShopDetails() {
           width: 100%;
           aspect-ratio: 9 / 16;
           overflow: hidden;
-          background: #111;
-        }
-
-        .shop-details-page .shop-reel-video img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: transform 0.35s ease;
+          overscroll-behavior: none;
+          background: linear-gradient(145deg, #251d20, #111);
         }
 
         .shop-details-page .shop-reel-embed {
@@ -325,58 +324,57 @@ export default function ShopDetails() {
           width: 100%;
           height: 100%;
           border: 0;
+          overflow: hidden;
           pointer-events: none;
           background: #111;
         }
 
-        .shop-details-page .shop-reel-card:hover
-        .shop-reel-video img {
-          transform: scale(1.05);
-        }
-
-        .shop-details-page .shop-reel-thumbnail-overlay {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          background: linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.05),
-            rgba(0,0,0,0.15)
-          );
-          pointer-events: none;
-        }
-
-        .shop-details-page .shop-reel-play {
-          width: 48px;
-          height: 48px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          color: white;
-          border-radius: 50%;
-          background: rgba(0,0,0,0.55);
-          backdrop-filter: blur(5px);
-        }
-
         .shop-details-page .shop-reel-info {
-          padding: 13px 15px;
+          min-height: 76px;
+          padding: 14px 16px;
           display: flex;
           flex-direction: column;
-          gap: 5px;
-          background: #fff;
+          justify-content: center;
+          gap: 6px;
+          background: linear-gradient(180deg, #fff, #fdfcfb);
         }
 
         .shop-details-page .shop-reel-info strong {
-          font-size: 14px;
-          font-weight: 700;
+          overflow: hidden;
           color: var(--text);
+          font-size: 14px;
+          font-weight: 800;
+          letter-spacing: -0.2px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         .shop-details-page .shop-reel-info span {
-          font-size: 12px;
+          display: flex;
+          align-items: center;
+          gap: 7px;
           color: var(--muted);
+          font-size: 12px;
+          font-weight: 600;
+        }
+
+        .shop-details-page .shop-reel-info span::before {
+          width: 6px;
+          height: 6px;
+          flex: 0 0 6px;
+          border-radius: 50%;
+          background: var(--primary);
+          content: "";
+        }
+
+        .shop-details-page .shop-reel-card:active {
+          transform: translateY(-1px) scale(0.99);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .shop-details-page .shop-reel-card {
+            transition: none;
+          }
         }
 
         /* =====================================
@@ -738,13 +736,8 @@ export default function ShopDetails() {
                   title={`${reel.title} Instagram Reel`}
                   loading="lazy"
                   allow="autoplay; encrypted-media"
+                  scrolling="no"
                 />
-
-                <div className="shop-reel-thumbnail-overlay">
-                  <div className="shop-reel-play">
-                    <Play size={25} fill="currentColor" />
-                  </div>
-                </div>
               </div>
 
               <div className="shop-reel-info">
