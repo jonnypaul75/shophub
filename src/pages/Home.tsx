@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, Play, ShoppingBag, ShieldCheck, Store, Truck } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { categories, products, shops } from "../data/sampleData";
-import ProductCard from "../components/ProductCard";
+import { shops } from "../data/sampleData";
 import ShopCard from "../components/ShopCard";
 
 export default function Home() {
@@ -81,36 +80,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <span className="hero-float-shape hero-float-one" aria-hidden="true" />
-        <span className="hero-float-shape hero-float-two" aria-hidden="true" />
-        <span className="hero-float-shape hero-float-three" aria-hidden="true" />
-        <span className="hero-float-shape hero-float-four" aria-hidden="true" />
-        <span className="hero-float-shape hero-float-five" aria-hidden="true" />
-        <span className="hero-float-shape hero-float-six" aria-hidden="true" />
-        <div className="hero-content">
-          <span className="eyebrow hero-eyebrow"><span className="hero-eyebrow-dot" />A better way to shop local</span>
-          <h1>Discover the best.<br /><span>Shop with confidence.</span></h1>
-          <p>Explore handpicked products from quality-focused independent shops.</p>
-          <div className="hero-actions">
-            <Link to="/shops" className="primary-button hero-explore-button">
-              <span>Explore shops</span>
-              <span className="hero-button-icon"><ArrowRight size={18} /></span>
-            </Link>
-            <Link to="/products" className="hero-secondary-link hero-browse-button">
-              <span>Browse products</span>
-              <span className="hero-button-icon"><ArrowRight size={18} /></span>
-            </Link>
-          </div>
-          <div className="hero-proof">
-            <div className="hero-proof-avatars" aria-hidden="true">
-              <span>SH</span>
-              <span>LK</span>
-              <span>RN</span>
-            </div>
-            <div><strong>2K+ happy shoppers</strong><span>Trusted local shopping</span></div>
-          </div>
-        </div>
+      <section className="hero home-video-hero">
         <div className="hero-image hero-video-carousel">
           {heroVideos.map((video, index) => (
             <video
@@ -155,55 +125,16 @@ export default function Home() {
               />
             ))}
           </div>
-          <div className="hero-play-label"><Play size={12} fill="currentColor" /> 0{activeVideo + 1} / 05</div>
-          <div className="hero-rating"><strong>4.9</strong><span><b>★★★★★</b> Top rated</span></div>
-          <div className="hero-image-badge">
-            <div className="hero-badge-icon"><ShoppingBag size={18} /></div>
-            <div><span>Local finds</span><strong>Curated daily</strong></div>
-          </div>
         </div>
-      </section>
-
-      <section className="benefits home-reveal">
-        <div><ShieldCheck /><strong>Curated quality</strong><span>Selected products and trusted shops</span></div>
-        <div><Store /><strong>Independent brands</strong><span>Discover unique local businesses</span></div>
-        <div><Truck /><strong>Shop-managed delivery</strong><span>Delivered in the shop's own packaging</span></div>
       </section>
 
       <section className="section home-reveal">
         <div className="section-heading home-reveal">
-          <div><span className="eyebrow">Browse by interest</span><h2>Explore categories</h2></div>
-          <Link to="/categories">View all <ArrowRight size={16} /></Link>
-        </div>
-        <div className="category-grid">
-          {categories.map((category) => (
-            <Link to={`/products?category=${encodeURIComponent(category.name)}`} key={category.id} className="category-card">
-              <img src={category.image} alt={category.name} />
-              <span>{category.name}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section section-muted home-reveal">
-        <div className="section-heading home-reveal">
-          <div><span className="eyebrow">Chosen for quality</span><h2>Featured shops</h2></div>
+          <div><span className="eyebrow">Discover independent stores</span><h2>Explore shops</h2></div>
           <Link to="/shops">Explore all <ArrowRight size={16} /></Link>
         </div>
         <div className="shop-grid">
-          {shops.filter((shop) => shop.featured).map((shop) => <ShopCard key={shop.id} shop={shop} />)}
-        </div>
-      </section>
-
-      <section className="section home-reveal">
-        <div className="section-heading home-reveal">
-          <div><span className="eyebrow">Popular right now</span><h2>Featured products</h2></div>
-          <Link to="/products">View all <ArrowRight size={16} /></Link>
-        </div>
-        <div className="product-grid">
-          {products.filter((product) => product.featured).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {shops.map((shop) => <ShopCard key={shop.id} shop={shop} />)}
         </div>
       </section>
     </>
