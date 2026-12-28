@@ -103,7 +103,6 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  perspective: 1000px;
   background:
     radial-gradient(ellipse at 50% -12%, rgba(197, 45, 58, 0.14), transparent 52%),
     radial-gradient(ellipse at 8% 34%, rgba(232, 113, 124, 0.07), transparent 38%),
@@ -116,71 +115,55 @@ body {
   min-height: 100vh;
 }
 
-.site-ambient-orb {
+.site-ambient-cloud {
   position: absolute;
   display: block;
-  aspect-ratio: 1;
-  border: 1px solid rgba(var(--ambient-a), 0.1);
-  border-radius: 50%;
+  border-radius: 44% 56% 61% 39% / 56% 43% 57% 44%;
   background:
-    radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.68), transparent 17%),
-    radial-gradient(circle at 36% 32%, rgba(var(--ambient-a), 0.14), rgba(var(--ambient-a), 0.035) 57%, transparent 73%);
-  box-shadow:
-    inset 16px 12px 40px rgba(255, 255, 255, 0.22),
-    inset -20px -18px 50px rgba(var(--ambient-b), 0.08),
-    0 28px 70px rgba(var(--ambient-a), 0.045);
-  transform-style: preserve-3d;
-  animation: ambientOrbFloat 24s ease-in-out infinite;
+    radial-gradient(ellipse at 32% 40%, rgba(var(--ambient-a), 0.2), rgba(var(--ambient-a), 0.075) 42%, transparent 74%),
+    radial-gradient(ellipse at 68% 56%, rgba(var(--ambient-b), 0.15), rgba(var(--ambient-b), 0.05) 43%, transparent 72%);
+  filter: blur(38px);
+  opacity: 0.9;
+  will-change: transform, border-radius;
+  animation: ambientCloudFlow 36s ease-in-out infinite;
 }
 
-.site-ambient-orb-one {
-  top: -15%;
-  left: -11%;
-  width: clamp(250px, 38vw, 570px);
+.site-ambient-cloud-one {
+  top: -18%;
+  left: -18%;
+  width: clamp(340px, 62vw, 760px);
+  height: clamp(240px, 44vw, 520px);
 }
 
-.site-ambient-orb-two {
-  top: 34%;
-  right: -12%;
-  width: clamp(220px, 30vw, 440px);
-  animation-delay: -8s;
+.site-ambient-cloud-two {
+  top: 27%;
+  right: -24%;
+  width: clamp(300px, 52vw, 640px);
+  height: clamp(240px, 42vw, 500px);
+  animation-delay: -12s;
+  animation-direction: alternate-reverse;
 }
 
-.site-ambient-orb-three {
-  bottom: -24%;
-  left: 27%;
-  width: clamp(210px, 27vw, 390px);
-  animation-delay: -16s;
+.site-ambient-cloud-three {
+  bottom: -30%;
+  left: 18%;
+  width: clamp(300px, 54vw, 660px);
+  height: clamp(220px, 40vw, 480px);
+  animation-delay: -24s;
 }
 
-.site-ambient-ring {
-  position: absolute;
-  top: 25%;
-  right: 14%;
-  width: clamp(78px, 10vw, 142px);
-  aspect-ratio: 1;
-  border: 2px solid rgba(var(--ambient-b), 0.13);
-  border-radius: 50%;
-  box-shadow: 0 0 24px rgba(var(--ambient-b), 0.06), inset 0 0 20px rgba(var(--ambient-a), 0.04);
-  transform: rotateX(62deg) rotateZ(-24deg);
-  animation: ambientRingDrift 30s linear infinite;
-}
-
-@keyframes ambientOrbFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+@keyframes ambientCloudFlow {
+  0% {
+    transform: translate3d(-1.5%, 1%, 0) scale(0.94);
+    border-radius: 44% 56% 61% 39% / 56% 43% 57% 44%;
   }
   50% {
-    transform: translate3d(18px, -22px, 28px) rotateX(8deg) rotateY(-9deg);
+    transform: translate3d(2.5%, -2%, 0) scale(1.04);
+    border-radius: 57% 43% 42% 58% / 43% 61% 39% 57%;
   }
-}
-
-@keyframes ambientRingDrift {
-  from {
-    transform: rotateX(62deg) rotateZ(-24deg);
-  }
-  to {
-    transform: rotateX(62deg) rotateZ(336deg);
+  100% {
+    transform: translate3d(-1%, 2.5%, 0) scale(0.98);
+    border-radius: 48% 52% 58% 42% / 61% 42% 58% 39%;
   }
 }
 

@@ -55,33 +55,33 @@ const instagramReels = [
   },
 ];
 
-// Four YouTube sample videos with dummy thumbnails
+// Sample YouTube Shorts with placeholder thumbnails
 const youtubeVideos: SampleVideo[] = [
   {
     id: 1,
     title: "New Collection Showcase",
-    url: "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+    url: "https://www.youtube.com/shorts/jfKfPfyJRdk",
     thumbnail:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&auto=format&fit=crop",
   },
   {
     id: 2,
     title: "Product Highlights",
-    url: "https://www.youtube.com/watch?v=ysz5S6PUM-U",
+    url: "https://www.youtube.com/shorts/ysz5S6PUM-U",
     thumbnail:
       "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format&fit=crop",
   },
   {
     id: 3,
     title: "Product Review & Demo",
-    url: "https://www.youtube.com/watch?v=LXb3EKWsInQ",
+    url: "https://www.youtube.com/shorts/LXb3EKWsInQ",
     thumbnail:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop",
   },
   {
     id: 4,
     title: "Shop Special Collection",
-    url: "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+    url: "https://www.youtube.com/shorts/ScMzIvxBSi4",
     thumbnail:
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop",
   },
@@ -400,7 +400,7 @@ export default function ShopDetails() {
         }
 
         /* =====================================
-           YOUTUBE VIDEOS
+           YOUTUBE SHORTS
         ===================================== */
 
         .shop-details-page .shop-youtube-grid {
@@ -426,11 +426,11 @@ export default function ShopDetails() {
         }
 
         .shop-details-page .shop-youtube-card {
-          flex: 0 0 280px;
+          flex: 0 0 200px;
           min-width: 0;
           padding: 0;
           border: 0;
-          border-radius: 16px;
+          border-radius: 18px;
           overflow: hidden;
           background: #fff;
           cursor: pointer;
@@ -454,7 +454,7 @@ export default function ShopDetails() {
         .shop-details-page .shop-youtube-thumbnail {
           position: relative;
           width: 100%;
-          aspect-ratio: 16 / 9;
+          aspect-ratio: 9 / 16;
           overflow: hidden;
           background: #111;
         }
@@ -638,7 +638,7 @@ export default function ShopDetails() {
             transform: none;
           }
 
-          /* YOUTUBE HORIZONTAL SCROLL */
+          /* YOUTUBE SHORTS HORIZONTAL SCROLL */
 
           .shop-details-page .shop-youtube-grid {
             gap: 14px;
@@ -646,7 +646,7 @@ export default function ShopDetails() {
           }
 
           .shop-details-page .shop-youtube-card {
-            flex-basis: 260px;
+            flex-basis: 175px;
           }
 
           .shop-details-page .shop-products-heading h2 {
@@ -663,7 +663,7 @@ export default function ShopDetails() {
           }
 
           .shop-details-page .shop-youtube-card {
-            flex-basis: 230px;
+            flex-basis: 155px;
           }
         }
 
@@ -781,7 +781,7 @@ export default function ShopDetails() {
               WATCH & DISCOVER
             </span>
 
-            <h2>YouTube Videos</h2>
+            <h2>YouTube Shorts</h2>
 
             <p>
               Explore product videos, demonstrations and shop highlights.
@@ -790,7 +790,7 @@ export default function ShopDetails() {
 
           <span className="shop-video-label">
             <span className="shop-video-dot" />
-            YouTube
+            YouTube Shorts
           </span>
         </div>
 

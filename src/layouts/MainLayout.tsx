@@ -43,10 +43,9 @@ export default function MainLayout() {
   return (
     <div className="site-shell" data-page-theme={getPageTheme(pathname)}>
       <div className="site-ambient" aria-hidden="true">
-        <span className="site-ambient-orb site-ambient-orb-one" />
-        <span className="site-ambient-orb site-ambient-orb-two" />
-        <span className="site-ambient-orb site-ambient-orb-three" />
-        <span className="site-ambient-ring" />
+        <span className="site-ambient-cloud site-ambient-cloud-one" />
+        <span className="site-ambient-cloud site-ambient-cloud-two" />
+        <span className="site-ambient-cloud site-ambient-cloud-three" />
       </div>
       <div className="site-content">
         <Header />

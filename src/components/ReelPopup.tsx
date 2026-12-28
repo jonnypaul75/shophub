@@ -20,12 +20,35 @@ interface ReelPopupProps {
   onClose: () => void;
 }
 
+function getYouTubeEmbedUrl(url: string) {
+  try {
+    const parsedUrl = new URL(url);
+    const hostname = parsedUrl.hostname.replace(/^www\./, "");
+    const videoId =
+      hostname === "youtu.be"
+        ? parsedUrl.pathname.slice(1)
+        : hostname === "youtube.com"
+          ? parsedUrl.pathname.startsWith("/shorts/")
+            ? parsedUrl.pathname.split("/")[2]
+            : parsedUrl.pathname === "/watch"
+              ? parsedUrl.searchParams.get("v")
+              : null
+          : null;
+
+    if (!videoId || !/^[\w-]{11}$/.test(videoId)) return null;
+    return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1`;
+  } catch {
+    return null;
+  }
+}
+
 export default function ReelPopup({
   url,
   title,
   onClose,
 }: ReelPopupProps) {
   const isInstagram = url.includes("instagram.com");
+  const youTubeEmbedUrl = getYouTubeEmbedUrl(url);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -80,7 +103,9 @@ export default function ReelPopup({
           <X size={25} />
         </button>
 
-        <div className={`reel-player ${isInstagram ? "reel-player-instagram" : ""}`}>
+        <div
+          className={`reel-player${isInstagram ? " reel-player-instagram" : ""}${youTubeEmbedUrl ? " reel-player-youtube" : ""}`}
+        >
           {isInstagram ? (
             <blockquote
               className="instagram-media"
@@ -91,6 +116,13 @@ export default function ReelPopup({
                 View this reel on Instagram
               </a>
             </blockquote>
+          ) : youTubeEmbedUrl ? (
+            <iframe
+              src={youTubeEmbedUrl}
+              title={title}
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+            />
           ) : (
             <video
               src={url}
